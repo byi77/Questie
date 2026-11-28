@@ -684,6 +684,38 @@ function QuestieOptionsEngine.tabs.general:Initialize()
                             Questie.db.profile.objectiveProgressSoundChoiceName = value
                         end,
                     },
+                    questItemLootedSound = {
+                        type = "checkbox",
+                        order = 9.11,
+                        title = "Quest starting item looted",
+                        tooltip = "Play a short sound when you loot an item that starts a quest.",
+                        width = 0.5,
+                        newline = true,
+                        get = function() return Questie.db.profile.soundOnQuestItemLooted; end,
+                        set = function(info, value)
+                            Questie.db.profile.soundOnQuestItemLooted = value
+                        end,
+                    },
+                    questItemLootedSoundButton = {
+                        order = 9.12,
+                        type = "soundButton",
+                        width = 0.08,
+                        func = function() PlaySoundFile(Sounds.GetSelectedSoundFile(Questie.db.profile.questItemLootedSoundChoiceName), Questie.db.profile.soundChannel) end,
+                    },
+                    questItemLootedSoundChoice = {
+                        type = "dropdown",
+                        order = 9.13,
+                        options = _GetObjectiveProgressSoundChoices,
+                        sortOrder = _GetSortedOptions(_GetObjectiveProgressSoundChoices),
+                        title = "Quest Starting Item Sound Selection",
+                        width = 0.4,
+                        tooltip = "The sound you hear when you loot an item that starts a quest",
+                        get = function() return Questie.db.profile.questItemLootedSoundChoiceName; end,
+                        enabled = function() return (Questie.db.profile.soundOnQuestItemLooted); end,
+                        set = function(value)
+                            Questie.db.profile.questItemLootedSoundChoiceName = value
+                        end,
+                    },
                     soundDelay = {
                         type = "slider",
                         order = 10.0,
